@@ -36,8 +36,9 @@ export const roles = [
     title: 'Vice President',
     org: 'TAMU Datathon',
     start: '2024-01',
+    end: '2024-12',
     points: [
-      'Help plan and run hackathons, workshops and data competitions, including a datathon with over 200 participants.',
+      'Helped plan and run hackathons, workshops and data competitions, including a datathon with over 200 participants.',
     ],
   },
   {
