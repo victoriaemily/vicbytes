@@ -1,10 +1,14 @@
 # vicbytes.com
 
-Victoria Chen's personal site. Built with [Astro](https://astro.build); it compiles to plain HTML and CSS with no JavaScript in the browser.
+Victoria Chen's personal site. Built with [Astro](https://astro.build); it compiles to plain HTML and CSS plus one tiny script for the motion.
 
 ## Edit
 
 All the text is in `src/data/site.js`. Add a role to the top of `roles` and the path redraws itself. Styles are in `src/styles/global.css`.
+
+The line draws as you scroll (`src/scripts/motion.js`). To turn all scroll motion off, delete the `<script>` line at the end of `src/pages/index.astro`. Visitors who ask their device for reduced motion never see it.
+
+Your photo is `src/assets/headshot.webp`, a square image that the page crops to a circle.
 
 The picture shown when the site is shared, `public/og.png`, is a plain image. Replace it if the intro changes.
 

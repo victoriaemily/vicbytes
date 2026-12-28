@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.webp';
 import '@fontsource-variable/schibsted-grotesk';
 import '../styles/global.css';
 import { profile, roles, skills } from '../data/site.js';
 import { buildPath } from '../data/path.js';
+import motion from '../scripts/motion.js?raw';
 
 const { points, height } = buildPath(roles);
 const url = new URL('/', Astro.site).href;
@@ -30,9 +33,12 @@ const image = new URL('/og.png', Astro.site).href;
   </head>
   <body>
     <header class="top">
-      <div>
-        <h1>{profile.name}</h1>
-        <p>{profile.intro}</p>
+      <div class="intro">
+        <Image src={headshot} alt={`Portrait of ${profile.name}`} width={152} height={152} densities={[1, 2, 3]} loading="eager" />
+        <div>
+          <h1>{profile.name}</h1>
+          <p>{profile.intro}</p>
+        </div>
       </div>
       <nav aria-label="Sections">
         <a href="#work">Work</a>
@@ -50,7 +56,7 @@ const image = new URL('/og.png', Astro.site).href;
           </svg>
           <ol>
             {points.map((p) => (
-              <li class={p.side} style={`--x: ${p.x}%; --y: ${p.y}px; --size: ${p.size}px`}>
+              <li class:list={[p.side, { current: !p.end }]} style={`--x: ${p.x}%; --y: ${p.y}px; --size: ${p.size}px`}>
                 <span class="dot" aria-hidden="true" />
                 <article>
                   <h3>{p.title}</h3>
@@ -64,7 +70,7 @@ const image = new URL('/og.png', Astro.site).href;
         </div>
       </section>
 
-      <section id="skills">
+      <section id="skills" class="reveal">
         <h2>Skills</h2>
         <dl>
           {skills.map((group) => (
@@ -77,11 +83,14 @@ const image = new URL('/og.png', Astro.site).href;
       </section>
     </main>
 
-    <footer id="contact">
+    <footer id="contact" class="reveal">
       <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div class="links">
         {profile.links.map((link) => <a href={link.href}>{link.label}</a>)}
       </div>
     </footer>
+
+    {/* Inline so nothing flashes before it is set up. */}
+    <script is:inline set:html={motion} />
   </body>
 </html>

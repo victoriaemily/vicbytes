@@ -64,6 +64,30 @@ a:hover {
   color: var(--accent);
 }
 
+/* Underlines draw in on hover; where there is one already, it redraws. */
+a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition:
+    background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s;
+}
+
+a:hover,
+footer a {
+  background-size: 100% 1px;
+}
+
+footer a:hover {
+  animation: underline 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 1px;
+  }
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -82,10 +106,34 @@ a:focus-visible {
 
 .top {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap-reverse;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 24px 48px;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 36px;
+}
+
+.intro img {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+}
+
+.intro > div {
+  flex: 1 1 260px;
+}
+
+@media (max-width: 600px) {
+  .intro img {
+    width: 112px;
+    height: 112px;
+  }
 }
 
 h1 {
@@ -109,7 +157,6 @@ nav {
 
 nav a {
   padding: 12px 0;
-  text-decoration: none;
 }
 
 /* Path. Narrow screens: a straight line with every entry to its right. */
@@ -285,8 +332,129 @@ footer {
   padding: 12px 0;
 }
 
+/* Motion. scripts/motion.js adds .motion to <html>, so without JavaScript or
+   with reduced motion the page is simply shown finished. */
+
+.dot {
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.3s;
+}
+
+.path li:hover .dot {
+  box-shadow: 0 0 0 7px rgb(184 50 26 / 0.18);
+}
+
+/* Roles you still hold send out a slow ring. */
+.motion .current.on .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 3.2s 0.6s ease-out infinite;
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  60%,
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.motion .intro img {
+  animation: pop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.motion h1,
+.motion .top p,
+.motion nav {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.motion .top p {
+  animation-delay: 0.12s;
+}
+
+.motion nav {
+  animation-delay: 0.24s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media screen {
+  .motion .line {
+    clip-path: inset(0 0 calc(100% - var(--drawn, 0px)) 0);
+  }
+
+  .motion .path li:not(.on) .dot {
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  .motion .path li::before {
+    transform-origin: top;
+    transition: transform 0.7s ease-out;
+  }
+
+  .motion .path li:not(.on)::before {
+    transform: scaleY(0);
+  }
+
+  .motion .path article,
+  .motion .reveal {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .motion .path li:not(.on) article {
+    opacity: 0;
+    transform: translateX(var(--from, 14px));
+  }
+
+  .motion .right {
+    --from: -14px;
+  }
+
+  .motion .reveal:not(.on) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 959px) {
+  .motion .path li {
+    --from: -14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
