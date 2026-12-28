@@ -1,0 +1,292 @@
+:root {
+  --ground: #f6f7f7;
+  --ink: #17191b;
+  --body: #44494d;
+  --quiet: #5f6569;
+  --rule: #c9cdd0;
+  --accent: #b8321a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px clamp(20px, 5vw, 64px) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+body > * {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+dt {
+  font-weight: 500;
+}
+
+a {
+  color: var(--ink);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 48px;
+}
+
+h1 {
+  font-size: clamp(44px, 5.6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.top p {
+  margin-top: 16px;
+  max-width: 30em;
+  font-size: 20px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+/* Path. Narrow screens: a straight line with every entry to its right. */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 104px;
+}
+
+.path {
+  position: relative;
+}
+
+.line {
+  display: none;
+}
+
+.path ol {
+  list-style: none;
+}
+
+.path li {
+  position: relative;
+  padding: 0 0 48px 48px;
+}
+
+.path li:last-child {
+  padding-bottom: 0;
+}
+
+.path li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  height: 100%;
+  border-left: 1.25px solid var(--accent);
+}
+
+.dot {
+  position: absolute;
+  left: 16.5px;
+  top: 18px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+h3 {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.dates {
+  color: var(--quiet);
+}
+
+.point {
+  margin-top: 10px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+/* Wide screens: the line zigzags and entries sit on either side. */
+
+@media (min-width: 960px) {
+  .path {
+    height: var(--height);
+  }
+
+  .line {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .line polyline {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .path li {
+    position: static;
+    padding: 0;
+  }
+
+  .path li:not(:last-child)::before {
+    content: none;
+  }
+
+  .dot {
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .path article {
+    position: absolute;
+    top: calc(var(--y) - 18px);
+    width: 33%;
+  }
+
+  .left article {
+    right: calc(100% - var(--x) + 36px);
+    text-align: right;
+  }
+
+  .right article {
+    left: calc(var(--x) + 36px);
+  }
+}
+
+/* Skills */
+
+#skills h2 {
+  margin-bottom: 24px;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+dl {
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+}
+
+dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+dt {
+  flex: 0 0 220px;
+}
+
+dd {
+  flex: 1 1 280px;
+  color: var(--body);
+}
+
+/* Contact */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 48px;
+}
+
+.email {
+  padding: 8px 0;
+  font-size: clamp(21px, 2.7vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links a {
+  padding: 12px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+import { profile, roles, skills } from '../data/site.js';
+import { buildPath } from '../data/path.js';
+
+const { points, height } = buildPath(roles);
+const url = new URL('/', Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+    <meta name="description" content={profile.intro} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f7f7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={profile.name} />
+    <meta property="og:description" content={profile.intro} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>{profile.name}</h1>
+        <p>{profile.intro}</p>
+      </div>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="work">
+        <h2 class="visually-hidden">Work and education</h2>
+        <div class="path" style={`--height: ${height}px`}>
+          <svg class="line" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} vector-effect="non-scaling-stroke"></polyline>
+          </svg>
+          <ol>
+            {points.map((p) => (
+              <li class={p.side} style={`--x: ${p.x}%; --y: ${p.y}px; --size: ${p.size}px`}>
+                <span class="dot" aria-hidden="true" />
+                <article>
+                  <h3>{p.title}</h3>
+                  <p class="org">{p.org}</p>
+                  <p class="dates">{p.dates}</p>
+                  {p.points.map((text) => <p class="point">{text}</p>)}
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <dl>
+          {skills.map((group) => (
+            <div>
+              <dt>{group.label}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <div class="links">
+        {profile.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    </footer>
+  </body>
+</html>
